@@ -1,26 +1,118 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-poppins), "Poppins", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
+
+  --color-canvas: #F8F7F4;
+  --color-surface: #FFFFFF;
+  --color-line: #E7E5E0;
+  --color-ink: #141413;
+  --color-ink-muted: #6B6A66;
+  --color-ink-dim: #9C9A95;
+  --color-vermilion: #E84C2B;
+  --color-vermilion-hover: #D13F20;
+  --color-vermilion-soft: #FDF2EE;
+  --color-emeraldPro: #0F766E;
+  --color-emeraldPro-soft: #F0FDFA;
+  --color-monitor: #121211;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  font-family: var(--font-poppins), "Poppins", sans-serif;
+}
+
+code, pre, .font-mono {
+  font-family: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #F8F7F4;
+  color: #141413;
+  overflow-x: hidden;
+}
+
+/* Scrollbar halus sesuai tema Editorial Light */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #D6D3CD;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B8B4AC;
+}
+
+/* Scrollbar gelap khusus blok kode & monitor */
+.dark-scroll::-webkit-scrollbar-thumb {
+  background: #3A3936;
+}
+.dark-scroll::-webkit-scrollbar-thumb:hover {
+  background: #52504C;
+}
+
+/* Animasi Motion Graphics di Preview Monitor */
+@keyframes motionSlideUp {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes motionZoomIn {
+  0% { opacity: 0; transform: scale(0.92); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes motionPop {
+  0% { opacity: 0; transform: scale(0.86) translateY(8px); }
+  70% { opacity: 1; transform: scale(1.02) translateY(-2px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.anim-slide-up { animation: motionSlideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.anim-zoom-in { animation: motionZoomIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.anim-pop { animation: motionPop 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+/* Grid halus pada stage monitor gelap */
+.monitor-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Angka sejajar rapi untuk timecode */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom Range Slider */
+input[type="range"].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: #E7E5E0;
+  border-radius: 9999px;
+  outline: none;
+}
+input[type="range"].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #E84C2B;
+  cursor: pointer;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.toast-enter {
+  animation: toastIn 0.25s ease-out forwards;
 }
